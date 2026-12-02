@@ -1,0 +1,650 @@
+Project: Full Contract Management System
+
+## 1. Project Overview
+
+Build a complete, professional, and user-friendly **Contract Management Web Application** using:
+
+- **Backend:** Pure PHP (native PHP, no frameworks).
+- **Database:** MySQL.
+- **Database connection:** PDO with prepared statements.
+- **Frontend:** HTML5, CSS3, JavaScript, Bootstrap 5.
+- **Architecture:** Modular, reusable, and maintainable PHP code.
+- **Database structure:** Use the existing database schema provided in the attached database file.
+
+The application must be a fully functional contract management system for internal administrative use.
+
+**Important requirements:**
+- No login, registration, authentication, or user management is required.
+- The application will be used exclusively by an administrator.
+- Do not introduce unnecessary frameworks or dependencies.
+- All database tables already exist in the attached database file.(Database_Schema.sql)
+- Carefully inspect the attached database structure before developing the application.
+- Do not arbitrarily rename, remove, or modify existing tables and columns.
+- If additional tables or columns are genuinely necessary, document the proposed changes and provide the required SQL migration scripts.
+
+## 2. Application Layout and Navigation
+
+Build a professional administrative interface with a consistent layout across all pages.
+
+### Main layout
+
+Include:
+
+- Full-width top navigation header.
+- Main menu with dropdown submenus.
+- Application logo and title.
+- Breadcrumb navigation.
+- Main content area.
+- Consistent page titles and action buttons.
+- Responsive design for desktop, tablet, and mobile.
+- Footer with application information.
+
+### Suggested main menu
+
+1. Dashboard
+2. Persons
+   - All Persons
+   - Add New Person
+3. Contracts
+   - All Contracts
+   - Add New Contract
+   - Contract Batches
+4. Workflows
+5. Reports
+6. Settings (only if needed)
+
+Menu items should be organized logically and link to their respective application pages.
+
+## 3. Dashboard
+
+Create a comprehensive main dashboard providing an overview of the contract management system.
+
+### Dashboard statistics
+
+Display summary cards for:
+
+- Total persons.
+- Total contracts.
+- Active contracts.
+- Expired contracts.
+- Contracts expiring soon.
+- Contracts created during the current year.
+- Total subcontracts.
+- Total workflow records.
+
+### Current-year contract statistics
+
+The dashboard must automatically detect the current year and display relevant statistics.
+
+Include:
+
+- Contracts created during the current year.
+- Contracts grouped by status.
+- Contracts grouped by month.
+- Active versus expired contracts.
+- Monthly contract creation chart.
+- Contract expiration overview.
+
+### Dashboard lists
+
+Include:
+
+- Recently added contracts.
+- Recently modified contracts.
+- Contracts approaching expiration.
+- Recently added persons.
+- Latest workflow activities.
+
+All dashboard figures and charts must be generated dynamically from the database.
+
+Provide filters for year and contract status where appropriate.
+
+## 4. Persons Management
+
+Create a complete CRUD module for managing persons.
+
+### Persons list
+
+Display persons in a searchable, sortable, and paginated data table.
+
+Include relevant person information based on the existing database schema.
+
+Each row must have an **Actions** dropdown containing:
+
+1. View
+2. Edit
+3. Delete
+4. Print
+5. Contracts
+
+### Person details page
+
+Display all available information about the selected person.
+
+Include a dedicated section showing all contracts belonging to that person.
+
+**Person contracts list requirements:**
+
+- Display all related contracts.
+- Sort contracts by `from_date DESC` (newest first).
+- Include contract reference, title, dates, status, and other relevant information.
+- Provide access to each contract's details.
+- Include an option to add a new contract for the selected person.
+
+## 5. Contract Management
+
+Create a comprehensive contract management module.
+
+### Contracts list
+
+Display all contracts in a searchable, sortable, and paginated table.
+
+Include relevant fields from the existing database schema.
+
+Each contract row must have an **Actions** dropdown containing:
+
+1. View
+2. Edit
+3. Delete
+4. Print
+5. Add to Batch
+6. Person
+7. Workflow
+8. Details
+9. Subcontracts
+10. Attachments
+
+Additional actions can be included when useful.
+
+### Contract creation and editing
+
+Provide complete forms for creating and editing contracts.
+
+The forms must:
+
+- Use existing database fields.
+- Include person selection where applicable.
+- Support all relevant contract dates.
+- Support contract status.
+- Support parent contract relationships for subcontracts.
+- Include all available contract information.
+- Provide validation and meaningful error messages.
+
+Use appropriate input types, date pickers, dropdowns, text areas, and other relevant controls.
+
+## 6. Contract Details Page
+
+Create a dedicated contract details page with a professional layout.
+
+### Contract header
+
+At the top of the page, display a prominent contract information header containing:
+
+- Contract reference/number.
+- Contract title.
+- Related person information.
+- Contract status.
+- From date.
+- To date.
+- Creation date.
+- Other important contract fields.
+
+Provide quick action buttons:
+
+- Edit Contract
+- Print Contract
+- Add Subcontract
+- Add Workflow
+- Add Detail
+- Manage Attachments
+
+### Contract tabs
+
+Organize the contract information into separate tabs.
+
+#### Tab 1: Subcontracts
+
+Display all subcontracts belonging to the selected contract.
+
+Requirements:
+
+- Show subcontracts in `from_date DESC` order.
+- Display relevant contract information.
+- Include View, Edit, Delete, and Print actions.
+- Allow creating a new subcontract directly from this tab.
+- Support multiple levels of parent-child contract relationships if the existing schema permits it.
+
+#### Tab 2: Workflow
+
+Display the complete workflow history of the selected contract.
+
+Requirements:
+
+- Sort workflow records by date descending.
+- Display workflow date, title/type, description, and other available fields.
+- Include View, Edit, Delete, and Print actions.
+- Allow adding new workflow records.
+- Provide a clear chronological presentation of contract activities.
+
+#### Tab 3: Contract Details
+
+Display all additional details associated with the contract.
+
+Requirements:
+
+- Sort records by creation date descending.
+- Display all relevant fields.
+- Include View, Edit, Delete, and Print actions.
+- Allow adding multiple detail records.
+- Support attachments for each detail record.
+
+#### Tab 4: Attachments
+
+Display all files attached directly to the selected contract.
+
+Requirements:
+
+- File name.
+- File type.
+- File size.
+- Upload date.
+- Download action.
+- Preview action when supported.
+- Delete action.
+
+## 7. Subcontract Management
+
+Implement a dedicated subcontract management feature.
+
+A contract may have one or more subcontracts.
+
+Requirements:
+
+- Link each subcontract to its parent contract.
+- Allow creating, editing, viewing, deleting, and printing subcontracts.
+- Display the relationship between parent contracts and subcontracts.
+- Show all subcontracts within the parent contract page.
+- Allow navigating between parent contracts and their subcontracts.
+- Clearly distinguish main contracts from subcontracts.
+
+## 8. Contract Workflow Management
+
+Build a flexible workflow management module for recording the history and progress of each contract.
+
+Requirements:
+
+- Each workflow record must be associated with its contract.
+- Allow multiple workflow entries per contract.
+- Include all relevant fields defined in the database.
+- Display workflow entries chronologically, newest first.
+- Provide CRUD operations.
+- Include workflow records in the contract details page.
+- Support file attachments for every workflow record.
+- Provide a print-friendly workflow history.
+
+## 9. Contract Additional Details
+
+Implement a module for managing additional information related to contracts.
+
+Requirements:
+
+- Each contract can have multiple detail records.
+- Each record must be associated with its contract.
+- Support all existing database fields.
+- Provide complete CRUD operations.
+- Sort by creation date descending.
+- Allow one or more file attachments per detail record.
+
+## 10. Contract Batch Management
+
+Implement contract batch management.
+
+Requirements:
+
+- Allow adding multiple contracts to a batch.
+- Allow removing contracts from a batch.
+- Display all contracts belonging to a selected batch.
+- Display batch information and contract counts.
+- Support printing batch information and its associated contracts.
+- Prevent accidental duplicate entries within the same batch, where applicable.
+
+Use the existing database structure for batches and batch relationships.
+
+## 11. Universal File Attachment Management
+
+Build a reusable file attachment management system.
+
+**This is an important core feature of the application.**
+
+Every record in every database table must be able to have one or more attached files, wherever applicable.
+
+Examples include:
+
+- Persons.
+- Contracts.
+- Subcontracts.
+- Workflow records.
+- Contract details.
+- Batches.
+- Any other application records.
+
+### Attachment functionality
+
+Provide:
+
+- Upload one or multiple files.
+- Download files.
+- Preview supported file formats.
+- Delete attachments.
+- Display attachment metadata.
+- Display upload date and original file name.
+- Associate attachments with their corresponding database records.
+
+### Technical requirements
+
+- Use a centralized, reusable attachment management component.
+- Avoid implementing separate upload logic for every module.
+- Store physical files in an organized upload directory.
+- Store file metadata and relationships in the database.
+- Use unique server-generated file names.
+- Preserve original file names for display.
+- Validate file extensions, MIME types, and file sizes.
+- Prevent executable files and unsafe uploads.
+- Prevent directory traversal and unauthorized file path access.
+- Use safe download handling.
+- Handle upload failures and database transaction errors correctly.
+
+Inspect the existing database structure to determine whether a universal attachment table and polymorphic record relationships already exist.
+
+If they do not, propose and provide the required SQL changes.
+
+## 12. Printing and Reports
+
+Implement professional print layouts.
+
+Printing should be available for:
+
+- Person details.
+- Person contract lists.
+- Contract details.
+- Individual contracts.
+- Subcontracts.
+- Workflow history.
+- Contract details records.
+- Contract batches.
+- Other relevant records.
+
+Print layouts must:
+
+- Be clean and professional.
+- Hide navigation menus and action buttons.
+- Include relevant person and contract information.
+- Display attachments as file references where appropriate.
+- Support standard A4 printing.
+- Use appropriate page breaks.
+
+## 13. Search, Filters, and Data Tables
+
+All major listing pages must include:
+
+- Keyword search.
+- Column sorting.
+- Pagination.
+- Configurable page size.
+- Relevant filters.
+- Clear/reset filter option.
+- Record count.
+- Empty-state messages.
+
+Contract filters should include, where applicable:
+
+- Person.
+- Contract status.
+- Contract type.
+- From date.
+- To date.
+- Current year.
+- Expiration period.
+
+Use efficient database queries and avoid unnecessary queries inside loops.
+
+## 14. Database and PHP Architecture
+
+Use the attached MySQL database as the source of truth.
+
+### Database connection
+
+Use PDO exclusively.
+
+Implement a centralized database connection file with:
+
+- PDO connection.
+- Exception error mode.
+- Proper character encoding.
+- Prepared statements.
+- Reusable database functions.
+
+### PHP architecture
+
+Organize the application into logical modules and reusable components.
+
+Suggested structure:
+
+```text
+contract-management/
+│
+├── config/
+│   ├── database.php
+│   └── app.php
+│
+├── includes/
+│   ├── header.php
+│   ├── navigation.php
+│   ├── footer.php
+│   ├── sidebar.php
+│   ├── functions.php
+│   └── attachment_manager.php
+│
+├── modules/
+│   ├── dashboard/
+│   ├── persons/
+│   ├── contracts/
+│   ├── subcontracts/
+│   ├── workflows/
+│   ├── contract_details/
+│   ├── batches/
+│   ├── attachments/
+│   └── reports/
+│
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── uploads/
+│
+├── index.php
+└── README.md
+```
+
+This is a suggested structure and can be adjusted to fit the existing database and implementation requirements.
+
+### Coding requirements
+
+- Pure native PHP.
+- PDO for all database operations.
+- No Laravel, Symfony, CodeIgniter, or other PHP frameworks.
+- Reusable functions and components.
+- Separation of database logic, business logic, and presentation.
+- Consistent naming conventions.
+- Proper error handling.
+- Database transactions for multi-step operations.
+- Avoid duplicated code.
+- Use reusable CRUD components where appropriate.
+
+## 15. Security and Data Integrity
+
+Although the application does not require user login, implement standard application security measures.
+
+Include:
+
+- PDO prepared statements.
+- Input validation and sanitization.
+- Output escaping to prevent XSS.
+- CSRF protection for forms.
+- Safe file upload handling.
+- Safe file download handling.
+- Server-side validation.
+- Referential integrity.
+- Confirmation dialogs before deleting records.
+- Database transactions where appropriate.
+- Protection against SQL injection.
+- Secure error handling without exposing database credentials or sensitive server information.
+
+Do not treat the absence of authentication as a reason to omit application security.
+
+## 16. User Interface and User Experience
+
+Use a modern, professional administrative design.
+
+Requirements:
+
+- Bootstrap 5.
+- Responsive layout.
+- Font Awesome icons.
+- Consistent colors and typography.
+- Clean data tables.
+- Professional dashboard cards.
+- Dropdown action menus.
+- Tab navigation on contract pages.
+- Modal dialogs where appropriate.
+- Success and error notifications.
+- Confirmation dialogs for destructive operations.
+- Clear form validation.
+- Loading indicators where necessary.
+
+The interface should be practical for daily administrative work and should avoid unnecessary visual complexity.
+
+## 17. Development and Implementation Instructions
+
+Follow these implementation steps:
+
+**Step 1 – Database inspection**
+
+- Analyze the attached SQL/database file.
+- Identify all tables, fields, primary keys, and foreign keys.
+- Understand relationships between persons, contracts, subcontracts, workflows, details, batches, and attachments.
+- Identify missing relationships or required supporting tables.
+- Produce a database structure summary.
+
+**Step 2 – Application architecture**
+
+- Establish the PHP project structure.
+- Create the PDO database connection.
+- Build shared layouts and navigation.
+- Implement reusable functions and components.
+
+**Step 3 – Core modules**
+
+Implement the following modules:
+
+1. Dashboard.
+2. Persons management.
+3. Contracts management.
+4. Subcontracts.
+5. Workflow management.
+6. Contract additional details.
+7. Batch management.
+8. Attachment management.
+
+**Step 4 – Advanced features**
+
+- Implement contract tabs.
+- Implement cross-module attachments.
+- Implement printing.
+- Implement search and filters.
+- Implement dashboard charts and statistics.
+
+**Step 5 – Testing**
+
+Test all CRUD operations, relationships, attachments, printing, filtering, and sorting.
+
+Verify that:
+- All records are correctly linked.
+- Date sorting works as specified.
+- Attachments can be uploaded and downloaded.
+- Deleting records does not leave unintended orphaned records or files.
+- Dashboard figures are accurate.
+- All navigation links work.
+- The application works on desktop and mobile.
+
+## 18. Final Deliverables
+
+Provide a complete, working application, not just a visual prototype.
+
+Deliver:
+
+1. Complete PHP source code.
+2. MySQL database compatibility with the supplied database.
+3. Any additional SQL migration scripts.
+4. All frontend assets.
+5. Reusable attachment management functionality.
+6. All CRUD modules.
+7. Dashboard and reports.
+8. Print templates.
+9. Installation instructions.
+10. Configuration instructions.
+11. README documentation.
+
+**Important final instructions:**
+
+- Do not generate placeholder pages or non-functional buttons.
+- Do not implement only the dashboard or frontend.
+- Every listed action must work.
+- Every form must save data to the database.
+- Every listing must retrieve real database records.
+- All database queries must use PDO.
+- Do not replace the supplied database schema with a newly invented schema.
+- Do not omit existing database fields.
+- Ensure all modules work together as one integrated application.
+
+The final result must be a complete, reliable, maintainable, and production-oriented Contract Management System.</WritingBlock>
+
+---
+
+## Additional recommendations
+
+I recommend adding these three features to make the system considerably more useful:
+
+<box gap={3}>
+  <row align=start gap={3}>
+    <AsyncImage query="contract management software document expiration calendar dashboard interface" aspectRatio="1:1" maxWidth="104px"/>
+    <box flex="1" gap={1}>
+      **1. Contract expiration alerts**
+
+      Automatically identify contracts expiring within 30, 60, or 90 days, with dashboard warnings and filtering.
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="document management software contract folder tree hierarchy interface" aspectRatio="1:1" maxWidth="104px"/>
+    <box flex="1" gap={1}>
+      **2. Contract relationship hierarchy**
+
+      Visualize parent contracts, subcontracts, and nested subcontracts in a tree structure, with navigation between related records.
+    </box>
+  </row>
+  <divider color="subtle"/>
+  <row align=start gap={3}>
+    <AsyncImage query="business document management system audit history timeline interface" aspectRatio="1:1" maxWidth="104px"/>
+    <box flex="1" gap={1}>
+      **3. Activity and change history**
+
+      Maintain a history of record creation, modifications, and deletions, including timestamps and descriptions of changes.
+    </box>
+  </row>
+</box>
+
+**One particularly important point about your database:** Since you specified that every record in every table should support multiple attachments, I recommend a centralized attachment system using a common attachment table linked to records through their table name and record ID, provided this is compatible with your existing schema. This avoids creating separate attachment tables for every module and makes the functionality much easier to maintain.
+
+I would also make the database inspection the very first development task. This is essential to avoid generating PHP code that doesn't match your actual database structure.
