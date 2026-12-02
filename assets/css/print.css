@@ -1,0 +1,28 @@
+@page { size: A4; margin: 14mm 12mm; }
+body.print-body { background: #e9ecef; font-size: 10.5pt; color: #111; }
+.sheet { background: #fff; width: 210mm; min-height: 297mm; margin: 12px auto; padding: 14mm 12mm; box-shadow: 0 0 6px rgba(0,0,0,.15); }
+.print-toolbar { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #dee2e6; padding: 8px 12px; display: flex; gap: 8px; justify-content: center; }
+.print-head { border-bottom: 2px solid #1f4e8c; padding-bottom: 6px; margin-bottom: 10px; }
+.print-title { font-size: 16pt; margin: 6px 0 12px; }
+.print-section { margin-bottom: 12px; break-inside: avoid; }
+.print-section h2 { font-size: 12pt; border-bottom: 1px solid #adb5bd; padding-bottom: 2px; margin: 14px 0 6px; }
+.print-section h3 { font-size: 11pt; margin: 10px 0 4px; }
+.kv { width: 100%; border-collapse: collapse; }
+.kv th { width: 32%; text-align: left; font-weight: 600; color: #444; padding: 3px 6px; vertical-align: top; border-bottom: 1px solid #eee; }
+.kv td { padding: 3px 6px; border-bottom: 1px solid #eee; vertical-align: top; }
+table.grid { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+table.grid th, table.grid td { border: 1px solid #bbb; padding: 3px 5px; vertical-align: top; }
+table.grid th { background: #f1f3f5; text-align: left; }
+table.grid thead { display: table-header-group; }
+table.grid tr { break-inside: avoid; }
+.page-break { break-before: page; }
+.print-foot { border-top: 1px solid #ccc; margin-top: 18px; padding-top: 4px; }
+.badge { border: 1px solid #999; color: #111 !important; background: transparent !important; font-weight: 500; }
+.signature-row { display: flex; gap: 40px; margin-top: 40px; }
+.signature-row div { flex: 1; border-top: 1px solid #333; padding-top: 4px; text-align: center; font-size: 9pt; }
+@media print {
+  body.print-body { background: #fff; }
+  .no-print { display: none !important; }
+  .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  a { color: inherit; text-decoration: none; }
+}
